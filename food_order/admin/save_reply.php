@@ -2,13 +2,21 @@
 session_start();
 include("../db_connect.php");
 
-$message_id = $_POST['message_id'];
-$reply = $_POST['reply'];
+// Check if values exist
+if (!isset($_POST['message_id']) || !isset($_POST['reply'])) {
+    die("Invalid request");
+}
 
-mysqli_query($conn, "
-    INSERT INTO replies (message_id, admin_reply)
-    VALUES ($message_id, '$reply')
-");
+$message_id = intval($_POST['message_id']);   // SAFETY
+$reply = mysqli_real_escape_string($conn, $_POST['reply']);
+
+$sql = "INSERT INTO replies (message_id, admin_reply) 
+        VALUES ($message_id, '$reply')";
+
+if (!mysqli_query($conn, $sql)) {
+    die("Error: " . mysqli_error($conn));
+}
 
 header("Location: view_messages.php?reply=sent");
 exit();
+?>
