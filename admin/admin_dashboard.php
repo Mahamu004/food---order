@@ -1,7 +1,7 @@
 <?php
 session_start();
 
-// (Optional) Prevent access if admin not logged in
+// Optional: Prevent access without login
 // if (!isset($_SESSION['admin'])) { header("Location: admin_login.php"); exit(); }
 ?>
 <!DOCTYPE html>
@@ -97,30 +97,42 @@ session_start();
 
     <div class="card-grid">
 
+        <!-- Add Food -->
         <div class="card">
             <i class="fa-solid fa-bowl-food"></i>
             <div class="card-title">Add Food Item</div>
             <a href="add_food.php" class="btn">Open</a>
         </div>
 
+        <!-- View Menu (NEW CARD ADDED HERE!) -->
+        <div class="card">
+            <i class="fa-solid fa-list"></i>
+            <div class="card-title">View Menu</div>
+            <a href="view_menu.php" class="btn">Open</a>
+        </div>
+
+        <!-- View Users -->
         <div class="card">
             <i class="fa-solid fa-users"></i>
             <div class="card-title">View Users</div>
             <a href="view_users.php" class="btn">Open</a>
         </div>
 
+        <!-- View Orders -->
         <div class="card">
             <i class="fa-solid fa-cart-shopping"></i>
             <div class="card-title">View Orders</div>
             <a href="view_orders.php" class="btn">Open</a>
         </div>
 
+        <!-- View Messages -->
         <div class="card">
             <i class="fa-solid fa-envelope"></i>
             <div class="card-title">View Messages</div>
             <a href="view_messages.php" class="btn">Open</a>
         </div>
 
+        <!-- Logout -->
         <div class="card">
             <i class="fa-solid fa-right-from-bracket"></i>
             <div class="card-title">Logout</div>
@@ -133,3 +145,4 @@ session_start();
 
 </body>
 </html>
+
